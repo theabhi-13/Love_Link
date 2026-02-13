@@ -6,3 +6,8 @@ yarn-error.log
 coverage/
 build/
 dist/
+# MongoDB data
+valentines_site/data/
+data/
+db/
+*.log
