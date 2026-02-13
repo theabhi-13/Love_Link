@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Landing Page (No ID) -->
+    <div class="container hidden" id="landing-container">
+        <h1>Share Your Love ❤️</h1>
+        <p style="font-size: 1.2rem; margin: 20px 0;">Create a secret scratch-card proposal for your special someone.
+        </p>
+        <a href="create.html" class="btn">Create Proposal</a>
+        <div style="margin-top: 20px;">
+            <a href="login.html" style="color: var(--accent-gold);">Login to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="container" id="main-container">
+        <h1 id="main-title">Scratch to Reveal...</h1>
+
+        <div id="card">
+            <!-- Hidden Message Layer -->
+            <div class="secret-message">
+                <img id="proposal-img" src="" alt="Secret" class="hidden">
+                <h2 id="proposal-text" style="font-family: 'Great Vibes', cursive; color: #8b0000; font-size: 2rem;">
+                    Loading...</h2>
+            </div>
+
+            <!-- Canvas Overlay -->
+            <canvas id="scratch-pad"></canvas>
+        </div>
+
+        <div id="response-actions" class="hidden">
+            <button id="yes-btn" class="btn">Yes! ❤️</button>
+            <button id="no-btn" class="btn btn-secondary">No</button>
+        </div>
+
+        <!-- Post-Acceptance Create Button will be injected here -->
+    </div>
+
+    <!-- Error/Default State -->
+    <div id="error-container" class="container hidden">
+        <h2>Proposal Not Found</h2>
+        <p>This link seems to be invalid or expired.</p>
+        <a href="create.html" class="btn">Create New</a>
+    </div>
+
+    <!-- Name Entry Modal -->
+    <div id="name-modal" class="container"
+        style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(0deg); z-index: 1000; width: 90%; max-width: 400px; display: none;">
+        <h2>Who is this? 💌</h2>
+        <p style="margin-bottom: 20px;">Please enter your name to open this secret message.</p>
+        <form id="name-form">
+            <div class="form-group">
+                <input type="text" id="viewer-name" placeholder="Your Name" required
+                    style="text-align: center; font-family: 'Great Vibes'; font-size: 1.5rem;">
+            </div>
+            <button type="submit" class="btn">Open ❤️</button>
+        </form>
+    </div>
+
+    <!-- Overlay for modal -->
+    <div id="modal-overlay"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999; display: none;">
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/falling.js"></script>
+</body>
+
+</html>

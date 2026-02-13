@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Proposal - Valentine Proposal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        // Auth Check
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Create Proposal</h1>
+        <form id="create-form">
+            <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" rows="4" required placeholder="Will you be my Valentine?"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="imageUrl">Image URL (Optional)</label>
+                <input type="url" id="imageUrl" placeholder="https://example.com/photo.jpg">
+            </div>
+            <button type="submit" class="btn">Create & Get Link</button>
+        </form>
+        <a href="dashboard.html" style="display: block; margin-top: 1rem; color: #666;">Back to Dashboard</a>
+    </div>
+
+    <script src="js/create.js"></script>
+    <script src="js/falling.js"></script>
+</body>
+
+</html>

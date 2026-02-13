@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Valentine Proposal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        // Auth Check
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container" style="max-width: 800px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>My Proposals</h1>
+            <a href="create.html" class="btn">Create New</a>
+        </div>
+
+        <div id="proposals-list">
+            <!-- Populated by JS -->
+            <p>Loading...</p>
+        </div>
+
+        <button id="logout-btn" class="btn btn-secondary" style="margin-top: 2rem;">Logout</button>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="container"
+        style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; width: 90%; max-width: 400px; display: none; text-align: center;">
+        <h2 style="color: #d32f2f;">Are you sure? 🗑️</h2>
+        <p>This action cannot be undone.</p>
+        <div style="margin-top: 20px; display: flex; justify-content: center; gap: 10px;">
+            <button id="cancel-delete" class="btn btn-secondary">Cancel</button>
+            <button id="confirm-delete" class="btn" style="background: #d32f2f; border-color: #b71c1c;">Yes,
+                Delete</button>
+        </div>
+    </div>
+
+    <!-- Overlay for modal -->
+    <div id="modal-overlay"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999; display: none;">
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/falling.js"></script>
+</body>
+
+</html>

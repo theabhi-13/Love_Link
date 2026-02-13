@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Valentine Proposal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1 id="auth-title">Login</h1>
+        <form id="auth-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn">Submit</button>
+        </form>
+        <p class="toggle-auth" id="toggle-auth">Don't have an account? Register</p>
+        <div id="error-msg" style="color: red; margin-top: 10px;"></div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/falling.js"></script>
+</body>
+
+</html>
